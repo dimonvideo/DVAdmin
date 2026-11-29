@@ -14,7 +14,6 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
@@ -24,7 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import dv.dimonvideo.dvadmin.BuildConfig;
 import dv.dimonvideo.dvadmin.Config;
 import dv.dimonvideo.dvadmin.R;
 import dv.dimonvideo.dvadmin.util.ApiService;
@@ -38,17 +36,8 @@ import retrofit2.Response;
  * пользовательскому интерфейсу.
  */
 public class MainViewModel extends ViewModel {
-    /** LiveData для списка количеств материалов в категориях модерации. */
-    private final MutableLiveData<List<String>> countsLiveData = new MutableLiveData<>();
-
-    /** LiveData для списка названий категорий модерации. */
-    private final MutableLiveData<List<String>> namesLiveData = new MutableLiveData<>();
-
-    /** LiveData для подзаголовка (например, даты обновления данных). */
+    private final MutableLiveData<Pair<List<String>, List<String>>> combinedData = new MutableLiveData<>();
     private final MutableLiveData<String> subtitleLiveData = new MutableLiveData<>();
-
-    /** Комбинирует списки названий и количеств для синхронного обновления интерфейса. */
-    private final MediatorLiveData<Pair<List<String>, List<String>>> combinedData = new MediatorLiveData<>();
 
     /** SharedPreferences для кэширования данных. */
     private SharedPreferences prefs;
@@ -141,17 +130,6 @@ public class MainViewModel extends ViewModel {
     }
 
     /**
-     * Конструктор, настраивающий комбинирование данных названий и количеств через
-     * {@link MediatorLiveData}.
-     */
-    public MainViewModel() {
-        combinedData.addSource(namesLiveData, names ->
-                combinedData.setValue(new Pair<>(names, countsLiveData.getValue())));
-        combinedData.addSource(countsLiveData, counts ->
-                combinedData.setValue(new Pair<>(namesLiveData.getValue(), counts)));
-    }
-
-    /**
      * Запрашивает данные о категориях модерации и статистике с API, обновляет LiveData и кэширует
      * результаты. При ошибке загружает кэшированные данные.
      *
@@ -183,10 +161,8 @@ public class MainViewModel extends ViewModel {
                     final boolean is_space = controller.is_space();
                     final boolean is_visitors = controller.is_visitors();
 
-                    if (BuildConfig.GOOGLE) {
-                        counts.add(apiResponse.getToday());
-                        names.add(context.getString(R.string.today));
-                    }
+                    counts.add(apiResponse.getToday());
+                    names.add(context.getString(R.string.today));
                     if (is_uploader) {
                         counts.add(apiResponse.getUploader());
                         names.add(context.getString(R.string.uploader));
@@ -234,8 +210,7 @@ public class MainViewModel extends ViewModel {
                     counts.add(apiResponse.getTic());
                     names.add(context.getString(R.string.tic));
 
-                    countsLiveData.setValue(counts);
-                    namesLiveData.setValue(names);
+                    combinedData.setValue(new Pair<>(names, counts));
                     subtitleLiveData.setValue(context.getString(R.string.actually) + apiResponse.getDate());
 
                     saveToCache(names, counts, context.getString(R.string.actually) + apiResponse.getDate());
@@ -410,41 +385,20 @@ public class MainViewModel extends ViewModel {
                 int length = Math.min(namesArray.length(), countsArray.length());
                 for (int i = 0; i < length; i++) {
                     names.add(namesArray.getString(i));
-                    counts.add(countsArray.getString(i));
+                    counts.add(countsArray.isNull(i) ? null : countsArray.getString(i));
                 }
 
-                countsLiveData.setValue(counts);
-                namesLiveData.setValue(names);
+                combinedData.setValue(new Pair<>(names, counts));
                 subtitleLiveData.setValue(subtitle + context.getString(R.string.cached_data_suffix));
             } else {
-                countsLiveData.setValue(new ArrayList<>());
-                namesLiveData.setValue(new ArrayList<>());
+                combinedData.setValue(new Pair<>(new ArrayList<>(), new ArrayList<>()));
                 subtitleLiveData.setValue(context.getString(R.string.no_data));
             }
         } catch (Exception e) {
             Log.e(Config.TAG, "Ошибка загрузки кэша", e);
-            countsLiveData.setValue(new ArrayList<>());
-            namesLiveData.setValue(new ArrayList<>());
+            combinedData.setValue(new Pair<>(new ArrayList<>(), new ArrayList<>()));
             subtitleLiveData.setValue(context.getString(R.string.no_data));
         }
-    }
-
-    /**
-     * Возвращает LiveData для списка количеств материалов в категориях модерации.
-     *
-     * @return {@link LiveData} с списком количеств.
-     */
-    public LiveData<List<String>> getCounts() {
-        return countsLiveData;
-    }
-
-    /**
-     * Возвращает LiveData для списка названий категорий модерации.
-     *
-     * @return {@link LiveData} с списком названий.
-     */
-    public LiveData<List<String>> getNames() {
-        return namesLiveData;
     }
 
     /**

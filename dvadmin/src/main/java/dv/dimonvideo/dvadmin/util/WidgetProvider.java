@@ -36,6 +36,16 @@ import dv.dimonvideo.dvadmin.R;
 
 public class WidgetProvider extends AppWidgetProvider {
     public static final String ACTION_UPDATE = "android.appwidget.action.APPWIDGET_UPDATE";
+    public static final String PREF_BACKGROUND_TRANSPARENCY = "widget_background_transparency";
+
+    public static void refreshAppearance(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        ComponentName component = new ComponentName(context, WidgetProvider.class);
+        WidgetProvider provider = new WidgetProvider();
+        for (int widgetId : manager.getAppWidgetIds(component)) {
+            provider.updateAppWidget(context, widgetId, false);
+        }
+    }
 
     @Override
     public void onUpdate(Context context, AppWidgetManager widgetManager, int[] appWidgetIds) {
@@ -111,6 +121,7 @@ public class WidgetProvider extends AppWidgetProvider {
     }
 
     private void updateWidgetViews(Context context, RemoteViews views, int appWidgetId, String text, String res, String date, int showDate, boolean showProgress) {
+        views.setInt(R.id.widget_background_image, "setImageAlpha", backgroundAlpha(context));
         views.setTextViewText(R.id.text, text);
         views.setTextViewText(R.id.widget_list, res != null ? res : context.getString(R.string.error_network));
         views.setTextViewText(R.id.date, date != null ? date : "");
@@ -126,6 +137,17 @@ public class WidgetProvider extends AppWidgetProvider {
 
         views.setOnClickPendingIntent(R.id.text, pendingIntent);
         views.setOnClickPendingIntent(R.id.widget_list, pendingIntent);
+    }
+
+    private int backgroundAlpha(Context context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        String setting = prefs.getString(PREF_BACKGROUND_TRANSPARENCY, "0");
+        try {
+            int transparency = Math.max(0, Math.min(100, Integer.parseInt(setting)));
+            return Math.round(255 * (100 - transparency) / 100f);
+        } catch (NumberFormatException ignored) {
+            return 255;
+        }
     }
 
     @Override

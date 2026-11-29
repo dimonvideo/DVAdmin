@@ -5,15 +5,13 @@
  */
 package dv.dimonvideo.dvadmin;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.DisplayMetrics;
 import android.view.MenuItem;
-import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -26,9 +24,8 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
 
-import java.util.Objects;
-
 import dv.dimonvideo.dvadmin.databinding.SettingsActivityBinding;
+import dv.dimonvideo.dvadmin.util.WidgetProvider;
 
 /**
  * Наследует {@link AppCompatActivity} для отображения экрана настроек и управления их изменениями.
@@ -36,6 +33,11 @@ import dv.dimonvideo.dvadmin.databinding.SettingsActivityBinding;
 public class SettingsActivity extends AppCompatActivity {
     /** Флаг для отслеживания двойного нажатия кнопки "Назад". */
     private boolean doubleBackToExitPressedOnce = false;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(FontScale.applyTo(newBase));
+    }
 
     /**
      * Инициализирует активность, настраивает привязку макета, панель действий и фрагмент настроек.
@@ -46,7 +48,6 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        adjustFontScale(getResources().getConfiguration());
         SettingsActivityBinding binding = SettingsActivityBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -55,10 +56,12 @@ public class SettingsActivity extends AppCompatActivity {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
 
-        getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.settings, new SettingsFragment())
-                .commit();
+        if (savedInstanceState == null) {
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.settings, new SettingsFragment())
+                    .commit();
+        }
 
         OnBackPressedCallback onBackPressedCallback = getOnBackPressedCallback();
         OnBackPressedDispatcher onBackPressedDispatcher = getOnBackPressedDispatcher();
@@ -116,9 +119,31 @@ public class SettingsActivity extends AppCompatActivity {
      * масштаба шрифта и типа виджета.
      */
     public static class SettingsFragment extends PreferenceFragmentCompat {
+        private final SharedPreferences.OnSharedPreferenceChangeListener settingsListener =
+                (preferences, key) -> {
+                    if (WidgetProvider.PREF_BACKGROUND_TRANSPARENCY.equals(key)) {
+                        WidgetProvider.refreshAppearance(requireContext());
+                    } else if (FontScale.PREFERENCE_KEY.equals(key)) {
+                        requireActivity().recreate();
+                    }
+                };
+
+        @Override
+        public void onStart() {
+            super.onStart();
+            PreferenceManager.getDefaultSharedPreferences(requireContext())
+                    .registerOnSharedPreferenceChangeListener(settingsListener);
+        }
+
+        @Override
+        public void onStop() {
+            PreferenceManager.getDefaultSharedPreferences(requireContext())
+                    .unregisterOnSharedPreferenceChangeListener(settingsListener);
+            super.onStop();
+        }
+
         /**
-         * Инициализирует настройки из XML-ресурса и настраивает слушатели изменений для тем,
-         * масштаба шрифта и типа виджета.
+         * Загружает настройки из XML-ресурса и настраивает переключение темы.
          *
          * @param savedInstanceState Сохранённое состояние фрагмента.
          * @param rootKey            Ключ корневой настройки.
@@ -135,31 +160,6 @@ public class SettingsActivity extends AppCompatActivity {
                 else AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
                 return true;
             });
-
-            Preference dvc_scale = findPreference("dvc_scale");
-            assert dvc_scale != null;
-            dvc_scale.setOnPreferenceChangeListener((preference, newValue) -> {
-                Toast.makeText(requireContext(), requireContext().getString(R.string.restart_app), Toast.LENGTH_LONG).show();
-                requireActivity().recreate();
-                return true;
-            });
         }
-    }
-
-    /**
-     * Настраивает масштаб шрифта на основе пользовательских настроек, обновляя конфигурацию
-     * ресурсов приложения.
-     *
-     * @param configuration Конфигурация ресурсов приложения.
-     */
-    private void adjustFontScale(Configuration configuration) {
-        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        configuration.fontScale = Float.parseFloat(Objects.requireNonNull(sharedPrefs.getString("dvc_scale", "1.0f")));
-        DisplayMetrics metrics = getResources().getDisplayMetrics();
-        WindowManager wm = (WindowManager) getSystemService(WINDOW_SERVICE);
-        assert wm != null;
-        wm.getDefaultDisplay().getMetrics(metrics);
-        metrics.scaledDensity = configuration.fontScale * metrics.density;
-        getBaseContext().getResources().updateConfiguration(configuration, metrics);
     }
 }

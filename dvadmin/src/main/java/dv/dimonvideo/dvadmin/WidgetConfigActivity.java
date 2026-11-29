@@ -21,6 +21,7 @@ import androidx.work.WorkManager;
 
 import com.google.android.material.button.MaterialButton;
 
+import dv.dimonvideo.dvadmin.util.WidgetProvider;
 import dv.dimonvideo.dvadmin.util.WidgetUpdateWorker;
 
 public class WidgetConfigActivity extends AppCompatActivity {
@@ -64,6 +65,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
         Log.d(Config.TAG, "Saved data type: " + selectedDataType + " for widget ID: " + appWidgetId);
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         prefs.edit().putString("widget_data_type_" + appWidgetId, selectedDataType).apply();
+        new WidgetProvider().updateAppWidget(this, appWidgetId, true);
 
         Data data = new Data.Builder()
                 .putInt(WidgetUpdateWorker.KEY_WIDGET_ID, appWidgetId)

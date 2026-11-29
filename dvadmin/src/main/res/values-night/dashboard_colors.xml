@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dashboard_background">#101722</color>
+    <color name="dashboard_ink">#EFF5FF</color>
+    <color name="dashboard_muted">#B8C6DA</color>
+    <color name="dashboard_header">#1C3456</color>
+    <color name="dashboard_header_text">#F5F9FF</color>
+    <color name="dashboard_header_accent">#B8D4FA</color>
+    <color name="dashboard_surface">#192432</color>
+    <color name="dashboard_outline">#304054</color>
+    <color name="dashboard_accent_bg">#263D60</color>
+    <color name="dashboard_accent_ink">#B9D3FF</color>
+    <color name="dashboard_complaint">#2A2325</color>
+    <color name="dashboard_complaint_outline">#5A3F39</color>
+    <color name="dashboard_complaint_bg">#56392C</color>
+    <color name="dashboard_complaint_ink">#FFD0AE</color>
+    <color name="dashboard_metric">#172B2E</color>
+    <color name="dashboard_metric_outline">#304A4C</color>
+    <color name="dashboard_metric_bg">#254749</color>
+    <color name="dashboard_metric_ink">#A5E3D9</color>
+    <color name="dashboard_ripple">#40A9C8FF</color>
+</resources>

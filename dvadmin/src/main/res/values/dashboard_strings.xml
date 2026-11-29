@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_card_description" translatable="false">%1$s, %2$s, %3$s</string>
+    <string name="dashboard_no_new_items">No new items</string>
+    <plurals name="dashboard_materials">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <string name="dashboard_updated">Updated: %1$s</string>
+    <string name="dashboard_pending">Pending review</string>
+    <string name="dashboard_reports">Reports</string>
+    <string name="dashboard_stats">Site statistics</string>
+    <string name="dashboard_uploader">File exchange</string>
+    <string name="dashboard_video">Video</string>
+    <string name="dashboard_music">Music</string>
+    <string name="dashboard_news">News</string>
+    <string name="dashboard_gallery">Gallery</string>
+    <string name="dashboard_devices">Devices</string>
+    <string name="dashboard_forum">Forum</string>
+    <string name="dashboard_report_files">Files</string>
+    <string name="dashboard_report_forum">Forum</string>
+    <string name="dashboard_space">Free space</string>
+    <string name="dashboard_visitors">Visitors</string>
+    <string name="dashboard_yandex">Yandex X</string>
+    <string name="dashboard_no_value" translatable="false">—</string>
+</resources>
