@@ -3,17 +3,12 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        maven { url 'https://developer.huawei.com/repo/' }
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.2'
-        classpath 'com.google.gms:google-services:4.4.4'
-        if (getGradle().getStartParameter().getTaskNames().toString().toLowerCase().contains("huawei")) {
-            classpath 'com.huawei.agconnect:agcp:1.9.1.300'
-        } else {
-            classpath 'com.google.gms:google-services:4.4.2'
-        }
+        classpath 'com.android.tools.build:gradle:9.5.3'
+        classpath 'com.google.gms:google-services:4.6.0'
+
 
 
     }
@@ -24,6 +19,5 @@ allprojects {
         google()
         mavenCentral()
         maven { url 'https://jitpack.io' }
-        maven { url 'https://developer.huawei.com/repo/' }
     }
 }
