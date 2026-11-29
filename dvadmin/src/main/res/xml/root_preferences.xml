@@ -34,6 +34,16 @@
 
 
     </PreferenceCategory>
+    <PreferenceCategory app:title="@string/widgets_header">
+        <ListPreference
+            app:key="widget_background_transparency"
+            app:defaultValue="0"
+            app:entries="@array/widget_transparency_entries"
+            app:entryValues="@array/widget_transparency_values"
+            app:title="@string/widget_background_transparency"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
     <PreferenceCategory app:title="@string/razdel_header">
 
         <SwitchPreferenceCompat

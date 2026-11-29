@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.DVAdmin.Dashboard.Toolbar" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="TextAppearance.DVAdmin.Dashboard.Today" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/dashboard_header_text</item>
+    </style>
+    <style name="TextAppearance.DVAdmin.Dashboard.Updated" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/dashboard_header_accent</item>
+    </style>
+    <style name="TextAppearance.DVAdmin.Dashboard.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/dashboard_ink</item>
+    </style>
+    <style name="TextAppearance.DVAdmin.Dashboard.Value" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textColor">@color/dashboard_ink</item>
+    </style>
+    <style name="TextAppearance.DVAdmin.Dashboard.MetricLabel" parent="TextAppearance.DVAdmin.Dashboard.Label">
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.DVAdmin.Dashboard.Label" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/dashboard_muted</item>
+    </style>
+</resources>

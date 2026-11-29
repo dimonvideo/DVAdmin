@@ -41,9 +41,10 @@
     <string name="ok">Да</string>
     <string name="view_header">Внешний вид</string>
     <string name="theme_black">Темная тема</string>
-    <string name="restart_app">Перезагрузите приложение!</string>
     <string name="scale_title">Размер шрифта</string>
     <string name="widget_settings">Информация виджета</string>
+    <string name="widgets_header">Виджеты</string>
+    <string name="widget_background_transparency">Прозрачность фона</string>
     <string name="visitors_widget">Люди</string>
     <string name="tic_widget">ТИЦ</string>
     <string name="perm_invalid">Не получено разрешение для уведомлений!</string>

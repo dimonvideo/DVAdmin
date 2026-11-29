@@ -27,11 +27,8 @@
     <style name="AppTheme.NoActionBar" parent="AppTheme">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-    </style>
-
-    <!-- AppBar Overlay -->
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.Material3.Dark">
-        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="android:windowBackground">@color/dashboard_background</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
     <!-- Popup Overlay -->

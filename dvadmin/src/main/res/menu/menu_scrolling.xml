@@ -6,7 +6,8 @@
         android:id="@+id/action_refresh"
         android:orderInCategory="1"
         android:title="@string/refresh"
-        android:icon="@android:drawable/ic_popup_sync"
+        app:iconTint="@color/dashboard_ink"
+        android:icon="@drawable/ic_dashboard_refresh"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_settings"
