@@ -22,8 +22,8 @@ android {
         applicationId "dv.dimonvideo.dvadmin"
         minSdkVersion 28
         targetSdkVersion 37
-        versionCode 529
-        versionName "7.0"
+        versionCode 530
+        versionName "7.1"
         multiDexEnabled true
     }
     buildFeatures {
